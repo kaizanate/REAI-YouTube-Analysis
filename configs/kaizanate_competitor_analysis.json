@@ -1,0 +1,89 @@
+{
+  "client": {
+    "name": "Kaizanate",
+    "domain": "kaizanate.com",
+    "website": "https://www.kaizanate.com",
+    "location": "Vancouver, British Columbia, Canada",
+    "industry": "Real Estate Media & Marketing",
+    "social_overrides": {
+      "instagram": "https://www.instagram.com/kaizanate/",
+      "facebook": "",
+      "tiktok": "https://www.tiktok.com/@kaizanate"
+    }
+  },
+
+  "discovery": {
+    "search_queries": [
+      "Vancouver real estate photography company",
+      "Vancouver real estate video tours production",
+      "Vancouver real estate marketing agency",
+      "Vancouver Matterport 3D virtual tours real estate",
+      "Vancouver real estate social media marketing",
+      "Vancouver real estate drone photography videography",
+      "Vancouver listing media services realtors"
+    ],
+    "max_competitors": 8,
+    "exclude_domains": [
+      "kaizanate.com",
+      "www.kaizanate.com"
+    ]
+  },
+
+  "services": {
+    "HDR Photography": ["hdr", "photography", "photo", "listing photo", "real estate photo"],
+    "Video Tours": ["video tour", "video", "cinematic", "walkthrough video", "property video"],
+    "Drone / Aerial": ["drone", "aerial", "uav", "dji"],
+    "3D Virtual Tours": ["matterport", "3d tour", "virtual tour", "3d scan", "360"],
+    "Floor Plans": ["floor plan", "floorplan", "2d floor", "layout"],
+    "Virtual Staging": ["virtual staging", "staging", "digital staging"],
+    "Social Media Marketing": ["social media", "instagram", "tiktok", "facebook marketing", "social marketing"],
+    "Paid Advertising": ["paid ads", "ppc", "google ads", "facebook ads", "advertising", "paid media"],
+    "Listing Websites": ["single property website", "listing website", "property website", "landing page"],
+    "Email Marketing": ["email marketing", "email campaign", "newsletter"],
+    "AI / Automation": ["ai", "artificial intelligence", "automation", "chatbot", "machine learning"],
+    "SEO": ["seo", "search engine", "organic search"],
+    "Graphic Design": ["graphic design", "branding", "logo", "design"],
+    "Copywriting": ["copywriting", "copy writing", "listing description", "property description"]
+  },
+
+  "seo": {
+    "target_keywords": [
+      "Vancouver real estate photography",
+      "Vancouver real estate video tours",
+      "Vancouver Matterport 3D tours",
+      "Vancouver real estate marketing",
+      "Vancouver real estate drone photography"
+    ],
+    "search_location": "Vancouver, British Columbia, Canada"
+  },
+
+  "reviews": {
+    "location": "Vancouver, BC"
+  },
+
+  "branding": {
+    "logo_path": "tools/templates/Kaizanate Logo Transparent.png",
+    "colors": {
+      "bg_primary": [10, 10, 10],
+      "bg_secondary": [51, 46, 46],
+      "bg_card": [26, 26, 26],
+      "accent": [85, 151, 223],
+      "accent_light": [122, 179, 240],
+      "text_primary": [240, 240, 240],
+      "text_secondary": [160, 160, 160],
+      "text_muted": [102, 102, 102],
+      "success": [76, 175, 80],
+      "danger": [244, 67, 54],
+      "border": [42, 42, 42]
+    },
+    "report_title": "Competitive Landscape Analysis",
+    "report_subtitle": "Vancouver Real Estate Media & Marketing",
+    "footer_text": "Prepared by Kaizanate  |  www.kaizanate.com"
+  },
+
+  "delivery": {
+    "clickup_list_id": "901712866829",
+    "clickup_assignee_id": 66631829,
+    "task_tags": ["competitor-analysis", "automated"]
+  }
+}

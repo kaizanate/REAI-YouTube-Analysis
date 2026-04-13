@@ -1,0 +1,75 @@
+{
+  "_instructions": "Copy this file, rename to clientname_competitor_analysis.json, and fill in the values below. Delete this _instructions field when done.",
+
+  "client": {
+    "name": "REPLACE — Company Name",
+    "domain": "REPLACE — example.com",
+    "website": "REPLACE — https://www.example.com",
+    "location": "REPLACE — City, Province/State, Country",
+    "industry": "REPLACE — e.g., Real Estate Media & Marketing",
+    "social_overrides": {
+      "_note": "Optional: override social links if website scraper returns wrong ones (e.g., Squarespace defaults). Delete any you don't need.",
+      "instagram": "",
+      "facebook": "",
+      "tiktok": ""
+    }
+  },
+
+  "discovery": {
+    "search_queries": [
+      "REPLACE — e.g., 'City industry keyword company'",
+      "REPLACE — e.g., 'City industry service type'",
+      "REPLACE — e.g., 'City niche-specific search'",
+      "REPLACE — add 5-8 queries total for best results"
+    ],
+    "max_competitors": 8,
+    "exclude_domains": [
+      "REPLACE — client's own domain (e.g., example.com)"
+    ]
+  },
+
+  "services": {
+    "_note": "Define the service categories relevant to this client's industry. Keys are display names, values are lists of keywords to search for on competitor websites.",
+    "Service Name 1": ["keyword1", "keyword2", "keyword3"],
+    "Service Name 2": ["keyword1", "keyword2"]
+  },
+
+  "seo": {
+    "target_keywords": [
+      "REPLACE — e.g., 'City + core service keyword'",
+      "REPLACE — e.g., 'City + secondary service'",
+      "REPLACE — 3-5 keywords recommended"
+    ],
+    "search_location": "REPLACE — City, Province/State, Country"
+  },
+
+  "reviews": {
+    "location": "REPLACE — City, Province/State (for Google Maps search)"
+  },
+
+  "branding": {
+    "logo_path": "REPLACE — tools/templates/client_logo.png",
+    "colors": {
+      "bg_primary": [10, 10, 10],
+      "bg_secondary": [51, 46, 46],
+      "bg_card": [26, 26, 26],
+      "accent": [85, 151, 223],
+      "accent_light": [122, 179, 240],
+      "text_primary": [240, 240, 240],
+      "text_secondary": [160, 160, 160],
+      "text_muted": [102, 102, 102],
+      "success": [76, 175, 80],
+      "danger": [244, 67, 54],
+      "border": [42, 42, 42]
+    },
+    "report_title": "Competitive Landscape Analysis",
+    "report_subtitle": "REPLACE — e.g., Vancouver Real Estate Media & Marketing",
+    "footer_text": "REPLACE — e.g., Prepared by Company Name  |  www.example.com"
+  },
+
+  "delivery": {
+    "clickup_list_id": "REPLACE — ClickUp list ID",
+    "clickup_assignee_id": "REPLACE — ClickUp user ID (integer)",
+    "task_tags": ["competitor-analysis", "automated"]
+  }
+}

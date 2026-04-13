@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kaizanate Competitor Analysis Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #332E2E;
+    --bg-card: #1a1a1a;
+    --accent: #5597DF;
+    --accent-light: #7ab3f0;
+    --text-primary: #f0f0f0;
+    --text-secondary: #a0a0a0;
+    --text-muted: #666666;
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --danger: #f44336;
+    --border: #2a2a2a;
+  }
+
+  @page {
+    size: A4;
+    margin: 20mm 15mm 25mm 15mm;
+    background-color: var(--bg-primary);
+    @bottom-center { content: counter(page); color: var(--text-muted); font-family: 'Inter', sans-serif; font-size: 9pt; }
+    @bottom-right { content: "Confidential"; color: var(--text-muted); font-family: 'Inter', sans-serif; font-size: 8pt; }
+  }
+  @page :first { @bottom-center { content: none; } @bottom-right { content: none; } }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  .cover-page {
+    page-break-after: always;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    min-height: 250mm; text-align: center; position: relative;
+  }
+  .cover-logo { max-width: 200px; margin-bottom: 40px; }
+  .cover-accent-line { width: 80px; height: 3px; background: var(--accent); margin: 0 auto 30px auto; }
+  .cover-title { font-size: 28pt; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; letter-spacing: -0.5px; }
+  .cover-subtitle { font-size: 14pt; font-weight: 300; color: var(--accent); margin-bottom: 40px; }
+  .cover-date { font-size: 11pt; color: var(--text-secondary); margin-top: 20px; }
+  .cover-footer { position: absolute; bottom: 0; width: 100%; text-align: center; color: var(--text-muted); font-size: 8pt; }
+
+  .section { page-break-before: always; }
+  .section-header { border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-bottom: 20px; }
+  .section-header h2 { font-size: 18pt; font-weight: 600; color: var(--text-primary); }
+  .section-header .section-number { font-size: 10pt; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+
+  .card { background: var(--bg-card); border-radius: 6px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
+  .card-header { font-size: 11pt; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+
+  .callout { border-left: 3px solid var(--accent); background: rgba(85, 151, 223, 0.08); padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+  .callout-title { font-weight: 600; color: var(--accent); font-size: 10pt; margin-bottom: 4px; }
+  .callout p { color: var(--text-secondary); font-size: 9.5pt; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 9pt; }
+  th { background: var(--bg-secondary); color: var(--accent-light); font-weight: 600; text-align: left; padding: 8px 10px; border-bottom: 2px solid var(--accent); font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--text-primary); vertical-align: top; }
+  tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+  tr.highlight td { background: rgba(85, 151, 223, 0.1); font-weight: 500; }
+
+  .service-check { color: var(--success); font-weight: 700; font-size: 11pt; }
+  .service-miss { color: var(--text-muted); font-size: 10pt; }
+  .service-check.accent { color: var(--accent); }
+
+  .stars { color: #FFD700; font-size: 11pt; letter-spacing: 1px; }
+
+  .rec-item { padding: 10px 14px; margin-bottom: 8px; border-radius: 6px; border-left: 3px solid; }
+  .rec-opportunity { background: rgba(76, 175, 80, 0.08); border-color: var(--success); }
+  .rec-threat { background: rgba(244, 67, 54, 0.08); border-color: var(--danger); }
+  .rec-insight { background: rgba(85, 151, 223, 0.08); border-color: var(--accent); }
+  .rec-label { font-size: 8pt; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+  .rec-label.opportunity { color: var(--success); }
+  .rec-label.threat { color: var(--danger); }
+  .rec-label.insight { color: var(--accent); }
+  .rec-text { font-size: 9.5pt; color: var(--text-primary); line-height: 1.4; }
+
+  .platform-badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 8pt; font-weight: 500; margin-right: 4px; background: var(--bg-secondary); color: var(--text-secondary); }
+  .platform-badge.active { background: rgba(85, 151, 223, 0.2); color: var(--accent); }
+
+  .methodology-item { display: flex; margin-bottom: 6px; }
+  .methodology-icon { color: var(--accent); margin-right: 8px; font-weight: 700; }
+
+  .text-accent { color: var(--accent); }
+  .text-muted { color: var(--text-muted); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-success { color: var(--success); }
+  .text-warning { color: var(--warning); }
+  .text-danger { color: var(--danger); }
+  .font-bold { font-weight: 600; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mb-8 { margin-bottom: 8px; }
+  .text-sm { font-size: 9pt; }
+  .text-xs { font-size: 8pt; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover-page">
+  {% if logo_path %}<img src="{{ logo_path }}" alt="Kaizanate" class="cover-logo">{% endif %}
+  <div class="cover-accent-line"></div>
+  <div class="cover-title">Competitive Landscape<br>Analysis</div>
+  <div class="cover-subtitle">Vancouver Real Estate Media & Marketing</div>
+  <div class="cover-date">{{ report_date }}</div>
+  <div class="cover-footer">Prepared by Kaizanate &bull; www.kaizanate.com</div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">Section 01</div>
+    <h2>Executive Summary</h2>
+  </div>
+  <div class="callout">
+    <div class="callout-title">Overview</div>
+    <p>This report analyzes <strong>{{ competitors|length }} competitors</strong> in the Vancouver real estate media and marketing space. Data was collected on {{ report_date }} covering website offerings, SEO performance, social media presence, and customer reviews.</p>
+  </div>
+  {% for point in executive_summary %}
+  <div class="card"><p>{{ point }}</p></div>
+  {% endfor %}
+  <div class="card mt-16">
+    <div class="card-header">Quick Stats</div>
+    <table>
+      <tr><td>Competitors Analyzed</td><td class="font-bold text-accent">{{ competitors|length }}</td></tr>
+      <tr><td>Most Common Service</td><td class="font-bold">{{ most_common_service }}</td></tr>
+      <tr><td>Least Common Service</td><td class="font-bold">{{ least_common_service }}</td></tr>
+      <tr><td>Competitors with Visible Pricing</td><td class="font-bold">{{ competitors_with_pricing }}</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- COMPETITOR OVERVIEW -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">Section 02</div>
+    <h2>Competitor Overview</h2>
+  </div>
+  <table>
+    <thead><tr><th>Company</th><th>Services</th><th>Pricing</th><th>Social Platforms</th></tr></thead>
+    <tbody>
+      {% for comp in competitors %}
+      <tr {% if comp.domain == 'kaizanate.com' %}class="highlight"{% endif %}>
+        <td><div class="font-bold">{{ comp.name }}</div><div class="text-xs text-muted">{{ comp.domain }}</div></td>
+        <td class="text-accent font-bold">{{ comp.services_count }}</td>
+        <td>{% if comp.pricing.pricing_found %}<span class="text-success">Visible</span>{% else %}<span class="text-muted">Hidden</span>{% endif %}</td>
+        <td>
+          {% for platform in ['instagram', 'facebook', 'tiktok', 'youtube', 'linkedin'] %}
+          <span class="platform-badge {% if platform in comp.social_links %}active{% endif %}">{{ platform[:2]|upper }}</span>
+          {% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- SERVICES COMPARISON -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">Section 03</div>
+    <h2>Services Comparison</h2>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Service</th>
+      {% for comp in competitors %}<th style="text-align:center; max-width:60px; font-size:7pt;">{{ comp.name[:12] }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for service in canonical_services %}
+      <tr>
+        <td class="font-bold">{{ service }}</td>
+        {% for comp in competitors %}
+        <td style="text-align:center;">
+          {% if services_grid.get(comp.domain, {}).get(service, False) %}
+            <span class="service-check {% if comp.domain == 'kaizanate.com' %}accent{% endif %}">&#10003;</span>
+          {% else %}
+            <span class="service-miss">&mdash;</span>
+          {% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if service_gaps %}
+  <div class="callout mt-16">
+    <div class="callout-title">Service Gap Analysis</div>
+    <p>{{ service_gaps }}</p>
+  </div>
+  {% endif %}
+</div>
+
+<!-- SEO COMPARISON -->
+{% if seo_data %}
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">Section 04</div>
+    <h2>SEO Comparison</h2>
+  </div>
+  {% if seo_data.competitors %}
+  <table>
+    <thead><tr><th>Domain</th><th>Indexed Pages</th><th>Brand Position</th><th>Keywords in Top 10</th><th>Signals</th></tr></thead>
+    <tbody>
+      {% for comp in seo_data.competitors %}
+      <tr {% if comp.domain == 'kaizanate.com' %}class="highlight"{% endif %}>
+        <td class="font-bold">{{ comp.domain }}</td>
+        <td>{{ comp.indexed_pages }}</td>
+        <td>{{ comp.brand_search_position if comp.brand_search_position else 'Not in top 10' }}</td>
+        <td>{{ comp.keywords_in_top_10 }}/5</td>
+        <td class="text-sm">{{ comp.seo_signals }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  <div class="callout mt-16">
+    <div class="callout-title">Note on SEO Data</div>
+    <p>SEO metrics are directional estimates from free data sources. For precise traffic and keyword data, consider upgrading to a premium SEO tool.</p>
+  </div>
+</div>
+{% endif %}
+
+<!-- SOCIAL MEDIA COMPARISON -->
+{% if social_data %}
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">Section 05</div>
+    <h2>Social Media Comparison</h2>
+  </div>
+  {% for platform_name in ['instagram', 'facebook', 'tiktok'] %}
+  {% if social_data.platform_comparison.get(platform_name, {}).get('competitors_present', 0) > 0 %}
+  <div class="card mt-16">
+    <div class="card-header">{{ platform_name|capitalize }}</div>
+    <table>
+      <thead><tr><th>Company</th><th>Followers</th><th>Posts</th></tr></thead>
+      <tbody>
+        {% for entry in social_data.platform_comparison[platform_name].rankings %}
+        <tr {% if entry.domain == 'kaizanate.com' %}class="highlight"{% endif %}>
+          <td class="font-bold">{{ entry.domain }}</td>
+          <td>{{ '{:,}'.format(entry.followers) if entry.followers else 'N/A' }}</td>
+          <td>{{ entry.posts_count if entry.posts_count else 'N/A' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- REVIEWS & REPUTATION -->
+{% if reviews_data %}
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">Section 06</div>
+    <h2>Reviews & Reputation</h2>
+  </div>
+  <table>
+    <thead><tr><th>Company</th><th>Google Rating</th><th>Reviews</th><th>Sentiment</th></tr></thead>
+    <tbody>
+      {% for comp in reviews_data.competitors %}
+      <tr {% if comp.domain == 'kaizanate.com' %}class="highlight"{% endif %}>
+        <td class="font-bold">{{ comp.business_name or comp.domain }}</td>
+        <td>
+          {% if comp.google_rating %}
+          <span class="stars">{{ '★' * (comp.google_rating|int) }}{{ '☆' * (5 - comp.google_rating|int) }}</span>
+          <span class="text-sm text-secondary">{{ comp.google_rating }}/5</span>
+          {% else %}<span class="text-muted">N/A</span>{% endif %}
+        </td>
+        <td>{{ comp.review_count if comp.review_count else 'N/A' }}</td>
+        <td>
+          {% if comp.sentiment == 'positive' %}<span class="text-success">Positive</span>
+          {% elif comp.sentiment == 'mixed' %}<span class="text-warning">Mixed</span>
+          {% elif comp.sentiment == 'negative' %}<span class="text-danger">Negative</span>
+          {% else %}<span class="text-muted">N/A</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<!-- OPPORTUNITIES & RECOMMENDATIONS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">Insights</div>
+    <h2>Opportunities & Recommendations</h2>
+  </div>
+  {% for rec in recommendations %}
+  <div class="rec-item rec-{{ rec.type }}">
+    <div class="rec-label {{ rec.type }}">{{ rec.type|upper }}</div>
+    <div class="rec-text">{{ rec.text }}</div>
+  </div>
+  {% endfor %}
+  {% if not recommendations %}
+  <div class="callout">
+    <div class="callout-title">Note</div>
+    <p>Recommendations will be generated once all data sources are analyzed.</p>
+  </div>
+  {% endif %}
+</div>
+
+<!-- METHODOLOGY -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-number">Appendix</div>
+    <h2>Methodology & Data Sources</h2>
+  </div>
+  <div class="card">
+    <div class="card-header">Data Collection</div>
+    <p class="text-secondary text-sm mb-8">Report generated on {{ report_date }}</p>
+    {% for source in data_sources %}
+    <div class="methodology-item"><span class="methodology-icon">&rarr;</span><span class="text-sm">{{ source }}</span></div>
+    {% endfor %}
+  </div>
+  <div class="card mt-16">
+    <div class="card-header">Caveats</div>
+    <div class="text-sm text-secondary">
+      <p class="mb-8">&bull; SEO metrics are estimates and should be treated as directional, not absolute.</p>
+      <p class="mb-8">&bull; Social media data reflects publicly available information at time of collection.</p>
+      <p class="mb-8">&bull; Pricing data is only included when publicly visible on competitor websites.</p>
+      <p>&bull; Service detection is based on keyword analysis and may not capture all offerings.</p>
+    </div>
+  </div>
+  <div class="cover-footer mt-16">Prepared by Kaizanate &bull; www.kaizanate.com &bull; {{ report_date }}</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/analyze_social_media.py --domain kaizanate.com --instagram \"https://www.instagram.com/kaizanate/\" --tiktok \"https://www.tiktok.com/@kaizanate\")",
+      "Read(//Users/kericwu/Library/LaunchAgents/**)",
+      "Bash(xargs ls:*)"
+    ]
+  }
+}

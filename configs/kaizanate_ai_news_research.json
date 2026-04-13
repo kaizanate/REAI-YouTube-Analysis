@@ -1,0 +1,45 @@
+{
+  "client": {
+    "name": "Kaizanate",
+    "domain": "kaizanate.com"
+  },
+
+  "research": {
+    "search_queries": [
+      "latest artificial intelligence news breakthroughs",
+      "AI real estate technology proptech news",
+      "generative AI industry news this week",
+      "real estate technology automation news",
+      "AI tools business marketing news"
+    ],
+    "max_articles": 10,
+    "min_articles": 5,
+    "recency_days": 7
+  },
+
+  "branding": {
+    "logo_path": "tools/templates/Kaizanate Logo Transparent.png",
+    "colors": {
+      "bg_primary": [10, 10, 10],
+      "bg_secondary": [51, 46, 46],
+      "bg_card": [26, 26, 26],
+      "accent": [85, 151, 223],
+      "accent_light": [122, 179, 240],
+      "text_primary": [240, 240, 240],
+      "text_secondary": [160, 160, 160],
+      "text_muted": [102, 102, 102],
+      "success": [76, 175, 80],
+      "danger": [244, 67, 54],
+      "border": [42, 42, 42]
+    },
+    "report_title": "AI & Real Estate News Briefing",
+    "report_subtitle": "Weekly Research Digest",
+    "footer_text": "Prepared by Kaizanate  |  www.kaizanate.com"
+  },
+
+  "delivery": {
+    "clickup_list_id": "901712303877",
+    "clickup_assignee_id": 66631829,
+    "task_tags": ["ai-news-research", "automated"]
+  }
+}
