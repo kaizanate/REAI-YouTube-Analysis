@@ -123,17 +123,33 @@ def categorize_article(title, snippet, source_query):
     return "AI"
 
 
-def research(config):
-    """Main research pipeline: search, deduplicate, enrich, save."""
+def research(config, topic=None):
+    """Main research pipeline: search, deduplicate, enrich, save.
+
+    Args:
+        config: Config dict with research settings.
+        topic: Optional custom topic string. If provided, overrides config
+               search queries with topic-based queries instead.
+    """
     api_key = os.getenv("SERPER_API_KEY")
     if not api_key:
         print("ERROR: SERPER_API_KEY not set in .env")
         sys.exit(1)
 
     research_cfg = config.get("research", {})
-    queries = research_cfg.get("search_queries", [])
     max_articles = research_cfg.get("max_articles", 10)
     min_articles = research_cfg.get("min_articles", 5)
+
+    if topic:
+        # Generate queries from the custom topic
+        queries = [
+            f"{topic} latest news",
+            f"{topic} industry updates",
+            f"{topic} trends developments",
+        ]
+        print(f"On-demand research for topic: {topic}")
+    else:
+        queries = research_cfg.get("search_queries", [])
 
     if not queries:
         print("ERROR: No search queries in config.")
@@ -220,6 +236,7 @@ def research(config):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Research latest AI & Real Estate news")
     add_config_arg(parser)
+    parser.add_argument("--topic", help="Custom topic to research (overrides config queries)")
     args = parser.parse_args()
     config = load_config(args.config)
-    research(config)
+    research(config, topic=args.topic)

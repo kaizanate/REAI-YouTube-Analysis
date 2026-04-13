@@ -96,15 +96,20 @@ def build_description(articles_data, config):
     return "\n".join(lines)
 
 
-def deliver(config):
-    """Full delivery pipeline: create task, attach PDF, update status, notify."""
+def deliver(config, update_task_id=None):
+    """Full delivery pipeline: create or update task, attach PDF, update status, notify.
+
+    Args:
+        config: Config dict with delivery settings.
+        update_task_id: If provided, updates this existing task instead of creating a new one.
+    """
     delivery = config.get("delivery", {})
     list_id = delivery.get("clickup_list_id", "")
     assignee_id = delivery.get("clickup_assignee_id", 0)
     tags = delivery.get("task_tags", ["ai-news-research", "automated"])
     client_name = config.get("client", {}).get("name", "Kaizanate")
 
-    if not list_id:
+    if not list_id and not update_task_id:
         print("ERROR: clickup_list_id not set in config delivery section")
         sys.exit(1)
 
@@ -120,33 +125,58 @@ def deliver(config):
     articles = articles_data.get("articles", [])
     headers = get_headers()
     date_str = datetime.now().strftime("%Y-%m-%d")
-    task_name = f"AI News Research - {date_str}"
 
     # Build description
     print("Building task description...")
     description = build_description(articles_data, config)
 
-    # Create task with due date
-    print("Creating ClickUp task...")
-    today_ms = int(datetime.now().timestamp() * 1000)
-    payload = {
-        "name": task_name,
-        "description": description,
-        "tags": tags,
-        "priority": 2,
-        "assignees": [assignee_id] if assignee_id else [],
-        "due_date": today_ms,
-        "due_date_time": False,
-    }
+    if update_task_id:
+        # Update existing task
+        print(f"Updating existing task {update_task_id}...")
+        resp = api_call(
+            "put", f"{CLICKUP_API_BASE}/task/{update_task_id}", headers,
+            json={"description": description}
+        )
+        if resp.status_code != 200:
+            print(f"ERROR updating task: {resp.status_code} - {resp.text}")
+            sys.exit(1)
 
-    resp = api_call("post", f"{CLICKUP_API_BASE}/list/{list_id}/task", headers, json=payload)
-    if resp.status_code not in (200, 201):
-        print(f"ERROR creating task: {resp.status_code} - {resp.text}")
-        sys.exit(1)
+        task = resp.json()
+        task_id = update_task_id
+        task_url = task.get("url", f"https://app.clickup.com/t/{task_id}")
+        task_name = task.get("name", f"AI News Research - {date_str}")
+        print(f"  Updated: {task_name}")
+        print(f"  Task ID: {task_id}")
+        print(f"  URL: {task_url}")
 
-    task = resp.json()
-    task_id = task["id"]
-    task_url = task.get("url", f"https://app.clickup.com/t/{task_id}")
+        # Assign task
+        if assignee_id:
+            api_call("put", f"{CLICKUP_API_BASE}/task/{task_id}", headers,
+                     json={"assignees": {"add": [assignee_id]}})
+            print(f"  Assigned to: {assignee_id}")
+    else:
+        # Create new task
+        task_name = f"AI News Research - {date_str}"
+        print("Creating ClickUp task...")
+        today_ms = int(datetime.now().timestamp() * 1000)
+        payload = {
+            "name": task_name,
+            "description": description,
+            "tags": tags,
+            "priority": 2,
+            "assignees": [assignee_id] if assignee_id else [],
+            "due_date": today_ms,
+            "due_date_time": False,
+        }
+
+        resp = api_call("post", f"{CLICKUP_API_BASE}/list/{list_id}/task", headers, json=payload)
+        if resp.status_code not in (200, 201):
+            print(f"ERROR creating task: {resp.status_code} - {resp.text}")
+            sys.exit(1)
+
+        task = resp.json()
+        task_id = task["id"]
+        task_url = task.get("url", f"https://app.clickup.com/t/{task_id}")
     print(f"  Created: {task_name}")
     print(f"  Task ID: {task_id}")
     print(f"  URL: {task_url}")
@@ -207,6 +237,14 @@ def deliver(config):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Deliver AI news report to ClickUp")
     add_config_arg(parser)
+    parser.add_argument("--update", action="store_true",
+                        help="Update an existing task instead of creating a new one")
+    parser.add_argument("--task-id", help="Task ID to update (requires --update)")
     args = parser.parse_args()
+
+    if args.update and not args.task_id:
+        print("ERROR: --update requires --task-id")
+        sys.exit(1)
+
     cfg = load_config(args.config)
-    deliver(cfg)
+    deliver(cfg, update_task_id=args.task_id if args.update else None)
