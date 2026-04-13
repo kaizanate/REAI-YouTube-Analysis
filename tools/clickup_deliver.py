@@ -43,7 +43,7 @@ def api_call(method, url, headers, **kwargs):
     return resp
 
 
-def create_task(list_id, task_name, description, tags, status="review"):
+def create_task(list_id, task_name, description, tags, status="research"):
     """Create a new task in the specified list."""
     headers = get_headers()
     url = f"{CLICKUP_API_BASE}/list/{list_id}/task"
@@ -70,7 +70,7 @@ def create_task(list_id, task_name, description, tags, status="review"):
     return task_id, task_url
 
 
-def update_task(task_id, description, status="complete"):
+def update_task(task_id, description, status="done"):
     """Update an existing task's description and status."""
     headers = get_headers()
     url = f"{CLICKUP_API_BASE}/task/{task_id}"
