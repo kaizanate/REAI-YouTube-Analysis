@@ -1,0 +1,35 @@
+{
+  "client_name": "Kaizanate",
+  "niches": [
+    {
+      "name": "AI",
+      "search_queries": [
+        "artificial intelligence tools 2026",
+        "AI tutorial",
+        "machine learning explained",
+        "AI news this week"
+      ],
+      "seed_channels": []
+    },
+    {
+      "name": "Real Estate Media",
+      "search_queries": [
+        "real estate marketing strategy",
+        "real estate video tour",
+        "real estate social media",
+        "real estate photography tips"
+      ],
+      "seed_channels": []
+    }
+  ],
+  "max_report_items": 5,
+  "lookback_days": 30,
+  "clickup_list_id": "FROM_ENV",
+  "branding": {
+    "primary_color": "#1B2A4A",
+    "accent_color": "#2EC4B6",
+    "secondary_accent": "#FF6B6B",
+    "highlight": "#FFD166",
+    "logo": "tools/templates/Kaizanate Logo Transparent.png"
+  }
+}
