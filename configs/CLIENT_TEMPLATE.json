@@ -1,0 +1,44 @@
+{
+  "_instructions": "Copy this file, rename to clientname.json, and fill in the values below. Delete this _instructions field when done.",
+
+  "client_name": "REPLACE — Client or Brand Name",
+
+  "niches": [
+    {
+      "name": "REPLACE — Primary Niche (e.g., Fitness, Tech, Finance)",
+      "search_queries": [
+        "REPLACE — main industry keyword",
+        "REPLACE — keyword + strategy or marketing",
+        "REPLACE — keyword + trend or 2026",
+        "REPLACE — keyword + tutorial or tips"
+      ],
+      "seed_channels": [
+        "OPTIONAL — YouTube channel IDs to always include (e.g., UCxxxxxxxx)",
+        "OPTIONAL — Find channel IDs from youtube.com/channel/UC... URLs"
+      ]
+    },
+    {
+      "name": "REPLACE — Secondary Niche (or delete this block if only 1 niche)",
+      "search_queries": [
+        "REPLACE — secondary keyword 1",
+        "REPLACE — secondary keyword 2",
+        "REPLACE — secondary keyword 3",
+        "REPLACE — secondary keyword 4"
+      ],
+      "seed_channels": []
+    }
+  ],
+
+  "max_report_items": 5,
+  "lookback_days": 30,
+
+  "clickup_list_id": "REPLACE — ClickUp list ID for this client",
+
+  "branding": {
+    "primary_color": "#1B2A4A",
+    "accent_color": "#2EC4B6",
+    "secondary_accent": "#FF6B6B",
+    "highlight": "#FFD166",
+    "logo": "REPLACE — tools/templates/clientname_logo.png"
+  }
+}
