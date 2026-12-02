@@ -3,7 +3,27 @@
     "allow": [
       "Bash(python3 tools/analyze_social_media.py --domain kaizanate.com --instagram \"https://www.instagram.com/kaizanate/\" --tiktok \"https://www.tiktok.com/@kaizanate\")",
       "Read(//Users/kericwu/Library/LaunchAgents/**)",
-      "Bash(xargs ls:*)"
+      "Bash(xargs ls:*)",
+      "Bash(python tools/generate_invoice_pdf.py)",
+      "Bash(python3 tools/generate_invoice_pdf.py)",
+      "mcp__claude_ai_Higgsfield__list_workspaces",
+      "mcp__claude_ai_Higgsfield__generate_image",
+      "mcp__claude_ai_Higgsfield__job_status"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/tools/news_catchup.sh\" 2>/dev/null || true",
+            "timeout": 120,
+            "statusMessage": "Checking weekly AI News report..."
+          }
+        ]
+      }
     ]
   }
 }
